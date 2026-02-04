@@ -1,0 +1,15 @@
+La base de dato se crea de forma local, por ende deben tener instalado PostgreSQL y crear la base de datos:
+
+1. crear una base de datos en PostgreSQL llamada agenda_contactos
+2. llevar el contenido a de la carpeta sql a la nueva base de datos creada
+2.1 para mover el contenido del archivo que les deje, deben dar click en derecho la base de datos que ustedes crearon, luego presionar en la opción de QUERY TOOL y en el apartado de QUERY arrastran el archivo que les deje.
+3. ejecutar el archivo para la base de datos
+
+
+notas importantes:
+verificar que al momento de instalar PostgreSQL este se haya instalado de forma local, ósea debe decir:
+localhost
+5432
+el usuario verificar que lo tengan en "postgres"
+
+ahora una vez verificado estos datos, diriganse DatabaseConnectiony verifiquen que las líneas de código 11, 12, 13 sean igual a los datos que dije enante, en caso de que ustedes hayan cambiando el usuario al momento de instalar postgre, cambie el usuario de la linea 12 y pongan el suyo, en la linea 13 se debe poner la contraseña que colocaron al momento de instalar postgre

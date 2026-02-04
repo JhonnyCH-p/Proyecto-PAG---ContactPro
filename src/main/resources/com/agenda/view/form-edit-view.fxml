@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<StackPane maxHeight="-Infinity" maxWidth="600.0" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: rgba(0, 0, 0, 0.7);" stylesheets="@../../../css/styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.FormEditController">
+   <children>
+      <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefHeight="700.0" style="-fx-background-color: transparent; -fx-background: transparent;" vbarPolicy="NEVER" StackPane.alignment="CENTER">
+         <content>
+            <VBox alignment="CENTER" spacing="0.0" styleClass="form-card-wrapper">
+               <padding>
+                  <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+               </padding>
+               <children>
+                  <VBox alignment="TOP_CENTER" maxWidth="600.0" spacing="25.0" styleClass="form-card-dark">
+                     <children>
+                        <VBox alignment="CENTER_LEFT" prefHeight="140.0" spacing="5.0">
+                           <padding>
+                              <Insets left="40.0" right="40.0" />
+                           </padding>
+                           <children>
+                              <HBox alignment="TOP_RIGHT" prefHeight="20.0" VBox.vgrow="ALWAYS">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#onCerrarModal" style="-fx-background-color: #2c3e50; -fx-font-size: 17;" text="x" textFill="WHITE">
+                                       <font>
+                                          <Font name="System Bold" size="18.0" />
+                                       </font>
+                                    </Button>
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets bottom="-30.0" />
+                                 </VBox.margin>
+                                 <padding>
+                                    <Insets right="-30.0" top="10.0" />
+                                 </padding>
+                              </HBox>
+                              <Label style="-fx-font-size: 40;" text="🚀" textFill="WHITE">
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Label>
+                              <Label style="-fx-font-size: 30; -fx-font-family: Segoe UI Black; -fx-font-style: Italic;" styleClass="form-label-main" text="Editar Contacto">
+                                 <font>
+                                    <Font name="Segoe UI Black Italic" size="28.0" />
+                                 </font>
+                              </Label>
+                              <Label style="-fx-font-size: 12; -fx-font-style: Italic;" text="Sincronización con base de datos empresarial" textFill="WHITE" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="25.0">
+                           <padding>
+                              <Insets bottom="40.0" left="40.0" right="40.0" />
+                           </padding>
+                           <children>
+                              <Label styleClass="form-label-sub" text="SELECCIONE TIPO DE CONTACTO" />
+                              <HBox alignment="CENTER" spacing="40.0">
+                                 <children>
+                                    <VBox fx:id="cardCliente" alignment="CENTER" onMouseClicked="#onSelectCliente" prefHeight="110.0" prefWidth="180.0" spacing="10.0">
+                                       <styleClass>
+                                          <String fx:value="type-card-btn" />
+                                          <String fx:value="type-card-btn-active" />
+                                       </styleClass>
+                                       <children>
+                                          <Label style="-fx-font-size: 30;" text="👥" />
+                                          <Label styleClass="form-label-main" text="Cliente" />
+                                       </children>
+                                    </VBox>
+                                    <VBox fx:id="cardProveedor" alignment="CENTER" onMouseClicked="#onSelectProveedor" prefHeight="110.0" prefWidth="180.0" spacing="10.0" styleClass="type-card-btn">
+                                       <children>
+                                          <Label style="-fx-font-size: 30;" text="🚚" />
+                                          <Label styleClass="form-label-main" text="Proveedor" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" style="-fx-background-color: #34495e; -fx-background-radius: 15; -fx-padding: 15 25;">
+                                 <children>
+                                    <Label styleClass="form-label-main" text="Estado del Contacto" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <ToggleButton fx:id="btnFavorito" onAction="#onToggleFavorito"
+                                                  styleClass="star-button" text="☆">
+                                       <HBox.margin>
+                                          <Insets right="15.0" />
+                                       </HBox.margin>
+                                    </ToggleButton>
+
+                                    <ToggleButton fx:id="btnEstadoActivo" onAction="#onToggleEstado" selected="true" styleClass="toggle-status-switch" text="ACTIVO" />
+                                 </children>
+                              </HBox>
+                              <Label styleClass="form-label-sub" text="INFORMACIÓN GENERAL" />
+                              <GridPane hgap="40.0" vgap="25.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
+                                 <children>
+                                    <VBox spacing="8.0">
+                                       <children>
+                                          <Label styleClass="form-label-main" text="Nombre Completo" />
+                                          <TextField fx:id="txtNuevoNombre" promptText="Ingrese nombre..." styleClass="input-dark-pro" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" GridPane.columnIndex="1">
+                                       <children>
+                                          <Label styleClass="form-label-main" text="Teléfono" />
+                                          <TextField fx:id="txtNuevoTel" promptText="09XXXXXXXX" styleClass="input-dark-pro" />
+                                       </children>
+                                    </VBox>
+                                    <VBox spacing="8.0" GridPane.rowIndex="1">
+                                       <children>
+                                          <Label styleClass="form-label-main" text="Correo Electrónico" />
+                                          <TextField fx:id="txtNuevoMail" promptText="mail@dominio.com" styleClass="input-dark-pro" />
+                                       </children>
+                                    </VBox>
+                                 </children>
+                                 <rowConstraints>
+                                    <RowConstraints />
+                                    <RowConstraints />
+                                 </rowConstraints>
+                              </GridPane>
+                              
+                              <!-- CAMPOS ADICIONALES PARA PROVEEDOR: EMPRESA Y RUC -->
+                              <VBox fx:id="vboxDetallesExtra" managed="false" spacing="20.0" style="-fx-background-color: #34495e; -fx-background-radius: 15; -fx-padding: 25;" visible="false">
+                                 <children>
+                                    <Label fx:id="lblTituloExtra" styleClass="form-label-sub" text="DATOS ADICIONALES" />
+                                    <HBox spacing="30.0">
+                                       <children>
+                                          <VBox fx:id="vboxCampoEmpresa" spacing="8.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="form-label-main" text="Nombre de Empresa" />
+                                                <TextField fx:id="txtEmpresa" promptText="Ej: Suministros ABC S.A." styleClass="input-dark-pro" />
+                                             </children>
+                                          </VBox>
+                                          <VBox fx:id="vboxCampoRuc" spacing="8.0" HBox.hgrow="ALWAYS">
+                                             <children>
+                                                <Label styleClass="form-label-main" text="RUC / ID Fiscal" />
+                                                <TextField fx:id="txtRuc" promptText="1234567890001 (13 dígitos)" styleClass="input-dark-pro" />
+                                             </children>
+                                          </VBox>
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </VBox>
+                              
+                              <HBox alignment="CENTER" spacing="20.0">
+                                 <children>
+                                    <Button fx:id="btnGuardar" onAction="#onGuardarCambios" prefHeight="55.0" prefWidth="520.0" styleClass="btn-save-pro" text="ACTUALIZAR CONTACTO" textFill="#6390bc" />
+                                 </children>
+                                 <VBox.margin>
+                                    <Insets top="15.0" />
+                                 </VBox.margin>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+</StackPane>
